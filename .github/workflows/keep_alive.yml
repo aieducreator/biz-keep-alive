@@ -1,0 +1,15 @@
+name: Keep Service Awake
+
+on:
+  schedule:
+    # 15분마다 실행 (Hugging Face 무료 티어 수면 방지용)
+    - cron: '*/15 * * * *'
+  workflow_dispatch: # 수동 실행 버튼 (테스트용)
+
+jobs:
+  wake-up:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Hugging Face Space
+        # 사용자님의 앱 주소로 헤더 요청(curl -I)을 보냅니다.
+        run: curl -I https://newton89-dataanalysisagent.hf.space
